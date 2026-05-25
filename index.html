@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>פלאפי בירד</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+    <div id="login-screen" class="overlay">
+      <h1 class="game-title">פלאפי בירד</h1>
+      <div class="bird-logo">&#x1F425;</div>
+      <form id="auth-form" onsubmit="return false;">
+        <input id="username" type="text" placeholder="שם משתמש" maxlength="15" autocomplete="off">
+        <input id="password" type="password" placeholder="סיסמה">
+        <div id="auth-error" class="error-msg"></div>
+        <button type="button" id="btn-login" class="btn btn-login">התחבר</button>
+        <button type="button" id="btn-register" class="btn btn-register">הרשמה</button>
+      </form>
+    </div>
+
+    <div id="menu-screen" class="overlay hidden">
+      <h1 class="game-title">פלאפי בירד</h1>
+      <p id="greeting" class="info-text"></p>
+      <p id="best-score" class="info-text"></p>
+      <button id="btn-play" class="btn btn-play">שחק!</button>
+      <button id="btn-leaderboard" class="btn btn-leaderboard">טבלת שיאים</button>
+      <button id="btn-logout" class="btn btn-logout">התנתק</button>
+    </div>
+
+    <div id="gameover-screen" class="overlay hidden">
+      <h2 class="gameover-title">המשחק נגמר!</h2>
+      <p id="final-score" class="score-text"></p>
+      <p id="new-best" class="new-best hidden">שיא חדש!</p>
+      <button id="btn-retry" class="btn btn-play">שחק שוב</button>
+      <button id="btn-menu" class="btn btn-leaderboard">תפריט</button>
+    </div>
+
+    <div id="leaderboard-screen" class="overlay hidden">
+      <h2 class="leaderboard-title">טבלת שיאים</h2>
+      <table id="leaderboard-table">
+        <thead>
+          <tr><th>#</th><th>שם משתמש</th><th>ניקוד</th></tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+      <button id="btn-back" class="btn btn-leaderboard">חזרה</button>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
